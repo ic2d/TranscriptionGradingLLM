@@ -23,7 +23,7 @@
     │   ├── template_quadradoF.png
     │   └── template_triangulo.png
     │
-    ├── evaluation/            # WER, CER, Exact Match, P/R/F1, MAE, RMSE, QWK, Bias, Wilcoxon tests
+    ├── evaluation/            # WER, CER, Exact Match, Precision, Recall, F1, MAE, RMSE, QWK, Bias, Wilcoxon tests
     │   ├── rq1_evaluation.py
     │   └── rq2_evaluation.py
     │
