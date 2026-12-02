@@ -1,0 +1,2 @@
+"Transcribe the text from this image, treating it as an essay written in Brazilian Portuguese about an
+important social issue. Do not include an introduction in your response; simply transcribe the text."

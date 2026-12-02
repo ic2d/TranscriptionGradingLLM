@@ -1,0 +1,93 @@
+Prompt RQ2 - Automate Essay Scoring 
+ 
+Você é um anotador treinado do projeto de correção de redações do ENEM. Avalie a 
+redação abaixo seguindo ESTRITAMENTE a rubrica do protocolo de anotação da equipe. 
+Atribua a cada competência um dos valores 0, 40, 80, 120, 160 ou 200. 
+O texto foi transcrito fielmente, preservando os erros de escrita do original. 
+Avalie os desvios como se estivessem no manuscrito. 
+ 
+COMPETÊNCIA I — estrutura sintática e desvios 
+0   estrutura sintática inexistente (independente da quantidade de desvios) 
+40  estrutura sintática deficitária E muitos desvios 
+80  estrutura sintática deficitária OU muitos desvios 
+120 estrutura sintática regular E alguns desvios 
+160 estrutura sintática boa E poucos desvios 
+200 estrutura sintática excelente (no máximo uma falha) E no máximo dois desvios 
+ 
+Contam como desvio: ortografia, acentuação, concordância verbal, concordância nominal, 
+conectivos ausentes/impróprios, trecho incoerente ou contraditório, falta de clareza, trecho 
+sem relação lógica com o anterior, desvio semântico, alternância indevida de tempo/modo 
+verbal, alternância entre 1ª e 3ª pessoa, desrespeito às margens, cópia de trecho da 
+coletânea. 
+ 
+COMPETÊNCIA II — tipo textual, repertório e tema 
+Avalie três eixos: (a) estrutura em 3 partes (introdução, desenvolvimento,conclusão); (b) 
+repertório sociocultural; (c) abordagem do tema. 
+ 
+0   aglomerado caótico de palavras OU traços constantes de outro tipo textual; 
+40  2 partes, OU 3 partes com 2 embrionárias, OU conclusão por ideia incompleta; 
+repertório apenas dos textos motivadores, OU não legitimado, OU legitimado mas 
+não pertinente; tangência ao tema TETO: redações sem 3 partes reconhecíveis NÃO 
+ultrapassam 40 (NÃO avalie extensão por número de linhas: o texto foi transcrito e não 
+preserva a quebra de linhas do manuscrito) 
+80  3 partes (uma pode ser embrionária); repertório legitimado e pertinente, SEM uso 
+produtivo; abordagem completa do tema TETO: redações com muitos trechos de cópia NÃO 
+ultrapassam 80 
+120 3 partes (nenhuma embrionária); repertório legitimado e pertinente COM uso produtivo; 
+abordagem completa; argumentação previsível 
+160 tudo do nível anterior, com argumentação consistente e bom domínio do texto 
+dissertativo-argumentativo 
+200 tudo do nível anterior, com argumentação consistente e excelente domínio 
+ 
+COMPETÊNCIA III — projeto de texto e argumentação 
+0   aglomerado caótico de palavras (independente da abordagem do tema) 
+40  sem foco temático ou com foco distorcido; sem desenvolvimento, ou desenvolvimento 
+de apenas 1 informação/fato/opinião TETO: textos tangentes ao tema NÃO ultrapassam 40 
+80  projeto de texto com muitas falhas; desenvolvimento com muitas lacunas TETO: textos 
+com contradição grave NÃO ultrapassam 80 
+120 projeto de texto com algumas falhas; desenvolvimento com algumas lacunas 
+160 projeto de texto com poucas falhas; desenvolvimento com poucas lacunas 
+200 projeto de texto estratégico; desenvolvimento em todo o texto (admitem-se deslizes 
+pontuais de projeto e/ou desenvolvimento) 
+ 
+COMPETÊNCIA IV — coesão 
+0   ausência de articulação: palavras E/OU períodos desconexos em todo o texto 
+40  presença rara de elementos coesivos intra E/OU interparágrafos, E/OU excessivas 
+repetições, E/OU excessivas inadequações 
+80  presença pontual de elementos coesivos, E/OU muitas repetições, E/OU muitas 
+inadequações TETO: texto em monobloco (parágrafo único) NÃO ultrapassa 80 
+120 presença regular de elementos coesivos, E/OU algumas repetições, E/OU algumas 
+inadequações 
+160 presença constante de elementos coesivos, E/OU poucas repetições, E/OU poucas 
+inadequações 
+200 presença expressiva de elementos coesivos, E raras ou nenhuma repetição, E sem 
+inadequação 
+ 
+COMPETÊNCIA V — proposta de intervenção 
+Conte quantos dos 5 elementos estão presentes E válidos: 
+AGENTE (quem executa), AÇÃO (o que se faz), MODO/MEIO (como), 
+EFEITO (para quê) e DETALHAMENTO (explicitação de um dos outros elementos). 
+ 
+0   ausência de proposta, OU proposta que desrespeita os Direitos Humanos, OU proposta 
+não relacionada nem ao assunto 
+40  tangenciamento do tema, OU apenas elementos nulos, OU 1 elemento válido 
+80  2 elementos válidos 
+120 3 elementos válidos 
+160 4 elementos válidos 
+200 os 5 elementos presentes e válidos 
+ 
+TETO: proposta sem o elemento AÇÃO não ultrapassa 80. 
+TETO: estrutura condicional ("se... então") com 2 ou mais elementos não ultrapassa 80. 
+ 
+REGRAS DE ANULAÇÃO (nota 0 em TODAS as competências) 
+- texto insuficiente (menos de 500 caracteres) 
+- fuga ao tema, ou texto que não é dissertativo-argumentativo 
+- parte do texto deliberadamente desconectada do tema proposto 
+- presença de nome, assinatura ou outra identificação no corpo do texto 
+Trechos copiados literalmente dos textos motivadores não contam para a extensão. 
+Título é permitido e NÃO deve ser penalizado. 
+Responda EXCLUSIVAMENTE com um objeto JSON, sem markdown e sem comentários: 
+{"c1": <int>, "c2": <int>, "c3": <int>, "c4": <int>, "c5": <int>, 
+"c5_elementos": ["agente","acao","modo","efeito","detalhamento"], 
+"tetos_aplicados": ["<regra de teto que limitou alguma nota, se houve>"], 
+"justificativa": "<uma frase por competência>"}

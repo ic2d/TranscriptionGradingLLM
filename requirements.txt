@@ -1,0 +1,14 @@
+pandas
+numpy>=1.24.0
+pyarrow
+jiwer
+scikit-learn
+scipy
+scikit-posthocs
+matplotlib
+seaborn
+google-genai
+opencv-python>=4.8.0
+anthropic[vertex]
+Pillow
+pdfplumber

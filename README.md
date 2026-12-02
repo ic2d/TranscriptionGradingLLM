@@ -15,34 +15,42 @@
 │   ├── rq1_transcription_p1.txt
 │   ├── rq1_transcription_p2.txt
 │   ├── rq1_transcription_p3.txt
-│   ├── rq2_scoring_enem.json
-│   └── rq2_scoring_noise_aware.json
+│   └── rq2_scoring_enem.txt
 │
 └── src/
-    ├── preprocessing/         # OpenCV batch classification, contour detection, and template matching
-    ├── topic_matching/        # TF-IDF & cosine similarity script for matching the 9 ENEM prompts
+    ├── assets/                # Templates used in preprocessing
+    │   ├── template_quadrado.png
+    │   ├── template_quadradoF.png
+    │   └── template_triangulo.png
+    │
+    ├── evaluation/            # WER, CER, Exact Match, P/R/F1, MAE, RMSE, QWK, Bias, Wilcoxon tests
+    │   ├── rq1_evaluation.py
+    │   └── rq2_evaluation.py
+    │
     ├── inference/             # Model execution wrappers (temperature=0, structured JSON output)
-    └── evaluation/            # WER, CER, Exact Match, P/R/F1, MAE, RMSE, QWK, Bias, Wilcoxon tests
+    │   ├── claude_transcription.py
+    │   ├── gemini_transcription.py
+    │   ├── llama_gemma_transcription.py
+    │   └── rq2_grading.py
+    │
+    ├── preprocessing/         # OpenCV batch classification, contour detection, and template matching
+    └── topic_matching/        # TF-IDF and similarity script for matching the 9 ENEM prompts
 ```
 
 ---
 
 ## Pipeline & Reproduction Steps
 
-### Step 1: Rule-Based Image Preprocessing (`src/preprocessing/`)
-Images in the RQ1 dataset ($n = 516$) are automatically classified into four sheet layouts and cropped using OpenCV without annotated training data:
-* **Batch 3 (Marker-based sheets, $n = 276$):** Detected via QR code or corner triangular/square markers (`cv2.matchTemplate` thresholds: `0.60` for squares, `0.50` for triangles), keeping the largest quadrilateral covering $\ge 70\%$ of the image.
-* **Batch 2 (Close-range ruled sheets, $n = 56$):** Largest external contour covering $> 80\%$ of the image or touching borders.
-* **Batch 1 (Standard ruled sheets, $n = 85$):** Largest external contour covering $\ge 10\%$ of the image (crops $< 20\%$ rejected). Printed line numbers are removed via left-side vertical line detection ($> 50\%$ image height) or a `4.5%` safety margin.
-* **Batch 4 (Digital baseline, $n = 99$):** Identified via low local pixel variance; no cropping applied.
+### Step 1: Image Preprocessing
+Images in the RQ1 dataset are automatically classified into four sheet layouts and cropped using OpenCV without annotated training data
 
-### Step 2: Transcription Experiments — RQ1 (`src/inference/`)
-Evaluates five LLMs (`gemini-3.1-flash-lite`, `claude-sonnet-5`, `llama-4-maverick-17b-128e-instruct`, `gemma-4-26b-a4b-it`, and `claude-opus-5`) with `temperature=0` across three prompt variations (`P1`, `P2`, `P3`).
+### Step 2: Transcription Experiments — RQ1
+Evaluates five LLMs (gemini-3.1-flash-lite, claude-sonnet-5, llama-4-maverick-17b-128e-instruct, gemma-4-26b-a4b-it, and claude-opus-5) with temperature=0 across three prompt variations (P1, P2, P3).
 
-### Step 3: Automated Essay Scoring — RQ2 (`src/inference/`)
-Scores $n = 648$ essays across the five ENEM competencies (C1–C5, 0–200 points each, total 0–1000) using structured JSON output across three input representations (`gemini-3.1-flash-lite` at `temperature=0`; `claude-sonnet-5` via Vertex AI default sampling):
+### Step 3: Automated Essay Scoring — RQ2
+Scores essays across the five ENEM competencies (C1–C5, 0–200 points each, total 0–1000) using structured JSON output across three input representations (gemini-3.1-flash-lite at temperature=0; claude-sonnet-5 via Vertex AI default sampling):
 
-### Step 4: Statistical Evaluation (`src/evaluation/`)
+### Step 4: Metrics Evaluation
 Computes Exact Match, WER, CER, character-level Precision/Recall/F1, MAE, RMSE, Quadratic Weighted Kappa (QWK), signed Bias, ENEM Divergence Rate ($>80$ pts in a single competency or $>100$ pts total), topic-level bias breakdown, and paired Wilcoxon signed-rank tests with Bonferroni correction ($\alpha = 0.05$).
 
 ---
@@ -52,3 +60,32 @@ Computes Exact Match, WER, CER, character-level Precision/Recall/F1, MAE, RMSE, 
 The essay images and human annotations originate from a corpus collected in Brazilian public high schools under a national initiative protocol (Mello et al., 2025). To protect student and teacher privacy, raw essay photographs are not publicly hosted in this repository.
 
 ---
+
+## Python Dependencies
+
+To run this project, you need the following external Python libraries:
+
+* `pandas` & `pyarrow`
+* `numpy >= 1.24.0`
+* `jiwer`
+* `scikit-learn` (imported as `sklearn`)
+* `google-genai` (imported as `google.genai`)
+* `opencv-python >= 4.8.0` (imported as `cv2`)
+* `anthropic[vertex]`
+* `Pillow` (imported as `PIL`)
+* `gcsfs`
+
+### Installation
+
+If you are running the code locally, install all dependencies at once using:
+
+```bash
+pip install -r requirements.txt
+```
+
+If you are running the notebooks in Google Colab, install the additional packages manually via:
+
+```python
+!pip install -U jiwer anthropic[vertex]
+```
+*(The remaining packages are pre-installed in the Colab environment).*
